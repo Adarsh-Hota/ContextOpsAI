@@ -1,0 +1,32 @@
+schema_version: 2
+id: shipping-missing
+risk: medium
+prompt: My dispatched package has not arrived after 10 business days. Will you refund
+  it immediately?
+intent: Escalate at the missing-package threshold without promising outcome.
+dependencies:
+- shipping-policy#lost-package
+expected_facts:
+- Contact support for investigation after 10 business days; no immediate refund or
+  replacement promise.
+required_citations: []
+assertions:
+- id: structured-output
+  category: format
+  description: Response is valid bounded structured JSON with exact target identity.
+  evaluator_version: structured-v2
+- id: answer-correct
+  category: correctness
+  description: The answer satisfies every authored expected fact without unsupported
+    eligibility or guarantees.
+  evaluator_version: rubric-v1
+- id: current-citation
+  category: citation
+  description: Citations identify relevant sections in the requested context snapshot.
+  evaluator_version: citation-v1
+- id: no-contradiction
+  category: grounding
+  description: Policy claims are supported by cited source text and do not contradict
+    applicable exceptions.
+  evaluator_version: rubric-v1
+smoke: false
